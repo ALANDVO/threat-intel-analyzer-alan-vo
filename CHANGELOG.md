@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.0 — webhook service tests
+
+- Added `backend/tests/test_webhook_service.py` with 8 tests for HMAC signature computation and verification
+- Tests cover: signature determinism, different payloads produce different signatures, different secrets produce different signatures
+- Verification tests: valid signature, invalid signature, missing signature, wrong prefix format
+- All 46 tests pass (38 existing + 8 new webhook tests)
+
+# Changelog
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
