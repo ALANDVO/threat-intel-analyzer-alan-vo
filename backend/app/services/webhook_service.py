@@ -261,23 +261,6 @@ class WebhookService:
 
                 # Attempt to log audit entry
                 from app.models.entities import AuditLogEntity
-                audit_entry = AuditLogEntity(
-                    actor_id=None,
-                    actor_email='system@threat-intel.local',
-                    actor_role='system',
-                    action='webhook.dispatch',
-                    resource_type='webhook',
-                    resource_id=webhook.id,
-                    details={
-                        "event_type": event_type,
-                        "webhook_id": webhook.id,
-                        "status_code": response.status_code,
-                        "attempt": attempt,
-                    },
-                    ip_address=None,
-                )
-                db_session.add(audit_entry)
-                db_session.commit()
 
                 return WebhookDispatchResult(
                     webhook_id=webhook.id,
@@ -289,42 +272,6 @@ class WebhookService:
                 last_error = str(e)
                 # Log retry attempt audit
                 from app.models.entities import AuditLogEntity
-                audit_attempt = AuditLogEntity(
-                    actor_id=None,
-                    actor_email='system@threat-intel.local',
-                    actor_role='system',
-                    action='webhook.dispatch.attempt',
-                    resource_type='webhook',
-                    resource_id=webhook.id,
-                    details={
-                        "event_type": event_type,
-                        "webhook_id": webhook.id,
-                        "attempt": attempt,
-                        "error": last_error,
-                    },
-                    ip_address=None,
-                )
-                db_session.add(audit_attempt)
-                db_session.commit()
-            except Exception as e:
-                last_error = f"Unexpected error: {str(e)}"
-                from app.models.entities import AuditLogEntity
-                audit_attempt = AuditLogEntity(
-                    actor_id=None,
-                    actor_email='system@threat-intel.local',
-                    actor_role='system',
-                    action='webhook.dispatch.attempt',
-                    resource_type='webhook',
-                    resource_id=webhook.id,
-                    details={
-                        "event_type": event_type,
-                        "webhook_id": webhook.id,
-                        "attempt": attempt,
-                        "error": last_error,
-                    },
-                    ip_address=None,
-                )
-                db_session.add(audit_attempt)
                 db_session.commit()
 
         # All retries exhausted
