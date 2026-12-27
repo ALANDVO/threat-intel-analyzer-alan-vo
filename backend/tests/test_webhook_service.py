@@ -80,3 +80,25 @@ class TestWebhookService:
         
         # Verify invalid signature fails
         assert verify_webhook_signature(payload, "sha256.wrong", secret) is False
+
+
+    def test_hmac_signature_with_complex_payload(self):
+        """HMAC signature should be deterministic for complex payloads with dict values."""
+        payload = {
+            "scan_id": "scan-123",
+            "findings": [
+                {"cve": "CVE-2024-1234", "severity": "critical", "details": {"cvss": 9.8}},
+                {"cve": "CVE-2024-5678", "severity": "high", "details": {"cvss": 7.5}},
+            ],
+            "timestamp": "2026-12-27T10:00:00Z",
+            "metadata": {"source": "automated", "priority": "critical"},
+        }
+        secret = "test-secret-key"
+        sig1 = _compute_hmac_signature(payload, secret)
+        sig2 = _compute_hmac_signature(payload, secret)
+        assert sig1 == sig2
+        assert len(sig1) == 64  # SHA256 hex digest length
+        
+        # Different secret should produce different signature
+        sig3 = _compute_hmac_signature(payload, "different-secret")
+        assert sig1 != sig3

@@ -1,8 +1,23 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Added
+- Added test for webhook HMAC signature computation with complex payloads containing dict values
+- All 47 tests pass (46 existing + 1 new webhook test)
+
+### Changed
+- [none this round]
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+
 
 ## 1.10.0 — work-in-progress checkpoint
 
