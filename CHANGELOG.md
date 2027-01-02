@@ -1,8 +1,25 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.13.0 — work-in-progress checkpoint
+
+### Added
+- Automated security alert webhooks with HMAC signature verification for critical findings
+- Exponential backoff retry policy with audit tracking for webhook dispatch
+- Critical findings webhook trigger endpoint integrated with scan pipeline
+
+### Changed
+- [none this round]
+
+### Fixed
+- [none this round]
 
 ## 1.11.0 — work-in-progress checkpoint
 
